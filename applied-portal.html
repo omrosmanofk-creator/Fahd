@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز OFK للتعليم التطبيقي | OFK Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-layer-group text-sm"></i>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-sm sm:text-base font-extrabold text-white truncate">مركز OFK للتعليم التطبيقي</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="verify.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 transition">
+                    توثيق الشهادات
+                </a>
+                <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                    الرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-grow space-y-6">
+        <!-- الكلمات التعريفية تحت الفرع عند الدخول إليه -->
+        <section class="bg-gradient-to-br from-amber-950/50 via-slate-900 to-slate-900 border border-amber-500/30 rounded-3xl p-5 sm:p-7 space-y-3 shadow-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300">
+                <span>لحاملي شهادة التعليم الأساسي (شهادة التاسع) — OFK Academy</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">مركز OFK للتعليم التطبيقي</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                مسار تعليمي وتطبيقي مخصص لحاملي شهادة التعليم الأساسي (شهادة التاسع)، يجمع بين الفهم التطبيقي والمهارات العملية في 10 تخصصات مختارة لتناسب سوق العمل؛ فمن يحصل على شهادة من هذا المسار يتخرج بمعرفة كبيرة ومهارة عملية تؤهله بوضوح.
+            </p>
+        </section>
+
+        <!-- التخصصات العشر التطبيقية -->
+        <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">التخصصات التطبيقية العشرة (شهادة التاسع)</h3>
+                    <p class="text-xs text-slate-400">اختر التخصص لاستعراض وصفه ومجال عمله وتقديم طلب تسجيل</p>
+                </div>
+                <select id="appliedFilter" onchange="renderAppliedSpecialties()" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
+                    <option value="ALL">عرض جميع التخصصات (10)</option>
+                    <option value="رقمي وتقني">المسارات الرقمية والتقنية</option>
+                    <option value="إداري ومالي">المسارات الإدارية والمالية</option>
+                    <option value="خدمي وتطبيقي">المسارات الخدمية والتطبيقية</option>
+                </select>
+            </div>
+
+            <div id="appliedGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- تسجيل اهتمام / التحاق مبدئي في السحابة -->
+        <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-4 shadow-xl">
+            <h3 class="text-base sm:text-lg font-extrabold text-white">تسجيل بيانات المتقدم للتعليم التطبيقي</h3>
+            <form onsubmit="submitAppliedEnrollment(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" id="appStudentName" required placeholder="الاسم الكامل للطالب" class="px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
+                <select id="appSelectedTrack" class="px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none"></select>
+                <button type="submit" class="py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm transition">
+                    إرسال طلب الالتحاق
+                </button>
+            </form>
+            <div id="appSuccessMsg" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBzp8h6SDNFF_6jtcyi0CKmAnb3q0Z-U_A",
+            authDomain: "ofk-academy.firebaseapp.com",
+            projectId: "ofk-academy",
+            storageBucket: "ofk-academy.firebasestorage.app",
+            messagingSenderId: "323159437100",
+            appId: "1:323159437100:web:2cc41d6e2727737aea8689",
+            measurementId: "G-BG5BDJL9EF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const APPLIED_TRACKS = [
+            { title: "تطبيقات الحاسوب والمكاتب الرقمية", group: "رقمي وتقني", desc: "إدارة المستندات والجداول والبيانات المكتبية الحديثة بكفاءة عالية تناسب سوق العمل." },
+            { title: "تصميم الجرافيك والهويات البصرية", group: "رقمي وتقني", desc: "إنتاج التصاميم الإعلانية والمنصات الرقمية والمطبوعات بأساس عملي متين." },
+            { title: "صيانة الأجهزة الذكية والحواسيب", group: "رقمي وتقني", desc: "تشخيص الأعطال الشائعة والصيانة الوقائية وإدارة الأنظمة الأساسية." },
+            { title: "تطوير الويب الأساسي والتجارة الإلكترونية", group: "رقمي وتقني", desc: "بناء الصفحات وإدارة المتاجر الرقمية وتشغيل المحتوى الإلكتروني." },
+            { title: "المحاسبة التطبيقية ومسك الدفاتر", group: "إداري ومالي", desc: "الفوترة والصندوق والسجلات المالية اليومية والتطبيق العملي للمحاسبة." },
+            { title: "الإدارة المكتبية والسكرتارية التنفيذية", group: "إداري ومالي", desc: "تنظيم المواعيد والأرشفة والمراسلات وخدمة المراجعين باحتراف." },
+            { title: "التسويق الرقمي وإدارة المحتوى", group: "إداري ومالي", desc: "إدارة الحسابات وصياغة المحتوى وفهم الحملات الترويجية لسوق العمل." },
+            { title: "تقنيات الشبكات والاتصالات الأساسية", group: "رقمي وتقني", desc: "التمديدات وإعداد الموجهات ومعالجة مشكلات الاتصال اليومية." },
+            { title: "الإسعافات الأولية والرعاية الصحية المساندة", group: "خدمي وتطبيقي", desc: "المفاهيم التأسيسية للرعاية والسلامة والتعامل الأولي السليم." },
+            { title: "السياحة والضيافة وإدارة الفعاليات", group: "خدمي وتطبيقي", desc: "استقبال الضيوف وتنظيم البرامج ومعايير الخدمة المهنية." }
+        ];
+
+        function populateSelect() {
+            const sel = document.getElementById("appSelectedTrack");
+            sel.innerHTML = APPLIED_TRACKS.map(t => `<option value="${escapeAttr(t.title)}">${escapeHtml(t.title)}</option>`).join("");
+        }
+
+        window.renderAppliedSpecialties = function () {
+            const filter = document.getElementById("appliedFilter").value;
+            const grid = document.getElementById("appliedGrid");
+            const list = filter === "ALL" ? APPLIED_TRACKS : APPLIED_TRACKS.filter(t => t.group === filter);
+
+            grid.innerHTML = list.map((t, i) => `
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${escapeHtml(t.group)}</span>
+                        <span class="text-[11px] text-slate-500 font-bold">#${i + 1}</span>
+                    </div>
+                    <h4 class="text-sm sm:text-base font-extrabold text-white">${escapeHtml(t.title)}</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(t.desc)}</p>
+                </div>
+            `).join("");
+        };
+
+        window.submitAppliedEnrollment = async function (e) {
+            e.preventDefault();
+            const studentName = document.getElementById("appStudentName").value.trim();
+            const trackTitle = document.getElementById("appSelectedTrack").value;
+            const msg = document.getElementById("appSuccessMsg");
+
+            if (!studentName) return;
+
+            try {
+                await addDoc(collection(db, "enrollment_requests"), {
+                    branch: "مركز OFK للتعليم التطبيقي",
+                    studentName,
+                    trackTitle,
+                    createdAt: new Date()
+                });
+                msg.classList.remove("hidden");
+                msg.textContent = `✓ تم تسجيل طلب ${studentName} في تخصص (${trackTitle}) ضمن مركز OFK للتعليم التطبيقي.`;
+                document.getElementById("appStudentName").value = "";
+            } catch (err) {
+                console.error(err);
+                alert("تعذر إرسال الطلب حالياً. تحقق من اتصال قاعدة البيانات.");
+            }
+        };
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function escapeAttr(s) {
+            return String(s).replace(/"/g, "&quot;");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            populateSelect();
+            renderAppliedSpecialties();
+        });
+    </script>
+</body>
+</html>
