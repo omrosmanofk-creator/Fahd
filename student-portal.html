@@ -26,6 +26,9 @@
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
+                <a href="verify.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 transition">
+                    توثيق الشهادات
+                </a>
                 <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
                     الرئيسية
                 </a>
@@ -37,6 +40,14 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-grow space-y-6">
+
+        <!-- تعريف المسار الأكاديمي المتخصص -->
+        <section class="bg-slate-900/80 border border-indigo-500/25 rounded-3xl p-4 sm:p-5 space-y-1">
+            <div class="text-xs font-extrabold text-indigo-300">معهد OFK الأكاديمي المتخصص — بوابة الطلاب</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                تابع محاضراتك وكتبك الدراسية في التخصصات الستة ضمن منظومة OFK Academy لتكتسب معرفة عملية ومنهجية تؤهلك لسوق العمل.
+            </p>
+        </section>
 
         <!-- لوحة إعلانات الطلاب -->
         <section id="studentAnnouncementBox" class="hidden bg-indigo-950/50 border border-indigo-500/30 rounded-3xl p-4 sm:p-5 shadow-lg">
@@ -253,4 +264,61 @@
                                 <div class="space-y-2.5">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeColor}">${typeLabel}</span>
-                                        <span class="px-2.5 py-1 rounded-full text-
+                                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300">${specialty}</span>
+                                    </div>
+
+                                    <h3 class="text-base font-extrabold text-white leading-snug break-words">${title}</h3>
+
+                                    ${note ? `
+                                        <p class="text-xs text-slate-300 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-3 leading-relaxed break-words">
+                                            ${note}
+                                        </p>
+                                    ` : ""}
+                                </div>
+
+                                <div class="pt-1">
+                                    <a
+                                        href="${url}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+                                    >
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                        <span>فتح المادة / الكتاب</span>
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+        };
+
+        function getTypeBadgeStyle(type) {
+            if (type.includes("PDF")) return "bg-amber-500/15 text-amber-300";
+            if (type.includes("بث")) return "bg-rose-500/15 text-rose-300";
+            if (type.includes("فيديو")) return "bg-emerald-500/15 text-emerald-300";
+            return "bg-indigo-500/15 text-indigo-300";
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/"/g, "&quot;");
+        }
+    </script>
+    <script>
+        function logout() {
+            localStorage.removeItem("ofk_role");
+            localStorage.removeItem("ofk_auth");
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html> 
