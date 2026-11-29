@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معهد OFK للتدريب المهني | OFK Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-wrench text-sm"></i>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-sm sm:text-base font-extrabold text-white truncate">معهد OFK للتدريب المهني</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="verify.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 transition">
+                    توثيق الشهادات
+                </a>
+                <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                    الرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-grow space-y-6">
+        <section class="bg-gradient-to-br from-emerald-950/50 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-5 sm:p-7 space-y-3 shadow-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300">
+                <span>دورات مهنية موثقة — نظري وعملي (مسارات مثل دورة 8 أشهر و20 مهنة)</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">معهد OFK للتدريب المهني</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                مسار تدريبي مهني تطبيقي يركز على المهن الأكثر طلباً في سوق العمل ضمن برامج ودورات عملية ونظرية موثقة (تشمل مسارات تأهيلية مثل دورة الثمانية أشهر)، ويحصل المتدرب على شهادة موثوقة بعد تقييم نظري وعملي شامل ليتخرج بمعرفة كبيرة ومهارة عملية حقيقية.
+            </p>
+        </section>
+
+        <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
+            <div>
+                <h3 class="text-lg font-extrabold text-white">المهن العشرون المعتمدة في معهد OFK للتدريب المهني</h3>
+                <p class="text-xs text-slate-400">برامج تطبيقية وعملية تمنح شهادة موثقة وفق معايير سوق العمل</p>
+            </div>
+
+            <div id="vocationalGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-4 shadow-xl">
+            <h3 class="text-base sm:text-lg font-extrabold text-white">تسجيل بيانات المتدرب في برنامج مهني</h3>
+            <form onsubmit="submitVocationalEnrollment(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" id="vocTraineeName" required placeholder="الاسم الكامل للمتدرب" class="px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
+                <select id="vocSelectedProfession" class="px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none"></select>
+                <button type="submit" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition">
+                    تسجيل في المسار المهني
+                </button>
+            </form>
+            <div id="vocSuccessMsg" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBzp8h6SDNFF_6jtcyi0CKmAnb3q0Z-U_A",
+            authDomain: "ofk-academy.firebaseapp.com",
+            projectId: "ofk-academy",
+            storageBucket: "ofk-academy.firebasestorage.app",
+            messagingSenderId: "323159437100",
+            appId: "1:323159437100:web:2cc41d6e2727737aea8689",
+            measurementId: "G-BG5BDJL9EF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const VOCATIONAL_PROFESSIONS = [
+            "النجارة العامة وتصنيع الأثاث",
+            "الكهرباء المنزلية والصناعية",
+            "التمديدات الصحية والسباكة",
+            "التبريد والتكييف وصيانة الأجهزة المنزلية",
+            "ميكانيك السيارات وصيانتها",
+            "كهرباء وتشخيص أعطال السيارات",
+            "الحدادة واللحام وتشكيل المعادن",
+            "الألمنيوم والزجاج والواجهات",
+            "البناء والبلاط واللياسة والتشطيبات",
+            "الدهان والديكورات الداخلية",
+            "الخياطة وتفصيل الملابس",
+            "صيانة الهواتف الذكية والأجهزة اللوحية",
+            "تركيب وصيانة كاميرات المراقبة وأنظمة الأمان",
+            "الطاقة الشمسية والأنظمة البديلة",
+            "الطبخ وفنون الطهي وإعداد الطعام",
+            "الحلاقة والتجميل والعناية الشخصية",
+            "الطباعة والتغليف والتجليد",
+            "الزراعة المحمية والري الحديث",
+            "أعمال المستودعات واللوجستيات والتغليف",
+            "السلامة المهنية والصحة في مواقع العمل"
+        ];
+
+        function renderProfessions() {
+            const grid = document.getElementById("vocationalGrid");
+            const sel = document.getElementById("vocSelectedProfession");
+
+            sel.innerHTML = VOCATIONAL_PROFESSIONS.map(p => `<option value="${escapeAttr(p)}">${escapeHtml(p)}</option>`).join("");
+            grid.innerHTML = VOCATIONAL_PROFESSIONS.map((p, idx) => `
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <div class="space-y-0.5">
+                        <h4 class="text-xs sm:text-sm font-extrabold text-white">${escapeHtml(p)}</h4>
+                        <p class="text-[11px] text-slate-400">تقييم نظري وعملي موثق • سوق العمل</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        window.submitVocationalEnrollment = async function (e) {
+            e.preventDefault();
+            const traineeName = document.getElementById("vocTraineeName").value.trim();
+            const profession = document.getElementById("vocSelectedProfession").value;
+            const msg = document.getElementById("vocSuccessMsg");
+
+            if (!traineeName) return;
+
+            try {
+                await addDoc(collection(db, "enrollment_requests"), {
+                    branch: "معهد OFK للتدريب المهني",
+                    studentName: traineeName,
+                    trackTitle: profession,
+                    createdAt: new Date()
+                });
+                msg.classList.remove("hidden");
+                msg.textContent = `✓ تم تسجيل طلب ${traineeName} في مهنة (${profession}) ضمن معهد OFK للتدريب المهني.`;
+                document.getElementById("vocTraineeName").value = "";
+            } catch (err) {
+                console.error(err);
+                alert("تعذر إرسال الطلب حالياً. تحقق من اتصال قاعدة البيانات.");
+            }
+        };
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function escapeAttr(s) {
+            return String(s).replace(/"/g, "&quot;");
+        }
+
+        document.addEventListener("DOMContentLoaded", renderProfessions);
+    </script>
+</body>
+</html>
