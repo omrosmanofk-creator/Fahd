@@ -16,11 +16,15 @@
     <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-wrench text-sm"></i>
-                </div>
+                <img
+                    src="512×512.png"
+                    alt="شعار OFK Academy"
+                    onerror="this.style.display='none'"
+                    class="w-9 h-9 rounded-xl object-cover border border-amber-400/40 shrink-0"
+                >
                 <div class="truncate">
                     <h1 class="text-sm sm:text-base font-extrabold text-white truncate">معهد OFK للتدريب المهني</h1>
+                    <p id="vocBranchRoleSubtitle" class="text-[11px] font-bold text-emerald-300 truncate">الفرع الثالث • الدور: زائر / متدرب</p>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -37,12 +41,28 @@
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-grow space-y-6">
         <section class="bg-gradient-to-br from-emerald-950/50 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl p-5 sm:p-7 space-y-3 shadow-xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300">
-                <span>دورات مهنية موثقة — نظري وعملي (مسارات مثل دورة 8 أشهر و20 مهنة)</span>
+                <span>المعهد الثالث — دورات مهنية موثقة (نظري وعملي)</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white">معهد OFK للتدريب المهني</h2>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 مسار تدريبي مهني تطبيقي يركز على المهن الأكثر طلباً في سوق العمل ضمن برامج ودورات عملية ونظرية موثقة (تشمل مسارات تأهيلية مثل دورة الثمانية أشهر)، ويحصل المتدرب على شهادة موثوقة بعد تقييم نظري وعملي شامل ليتخرج بمعرفة كبيرة ومهارة عملية حقيقية.
             </p>
+        </section>
+
+        <!-- لوحة إدارة المعهد الثالث (تظهر لمدير المعهد الثالث أو الرئيس التنفيذي) -->
+        <section id="vocationalAdminPanel" class="hidden bg-emerald-950/30 border border-emerald-400/40 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white">إدارة معهد OFK للتدريب المهني (الفرع الثالث)</h3>
+                    <p id="vocationalScopeText" class="text-xs text-emerald-200 mt-0.5">صلاحية إدارة مخصصة لمدير المعهد الثالث / الرئيس التنفيذي</p>
+                </div>
+                <button type="button" onclick="loadVocationalRequests()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                    تحديث طلبات التدريب
+                </button>
+            </div>
+            <div id="vocationalRequestsList" class="space-y-2.5 text-xs text-slate-300">
+                جاري تحميل طلبات التدريب المهني...
+            </div>
         </section>
 
         <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
@@ -69,7 +89,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBzp8h6SDNFF_6jtcyi0CKmAnb3q0Z-U_A",
@@ -106,6 +126,55 @@
             "أعمال المستودعات واللوجستيات والتغليف",
             "السلامة المهنية والصحة في مواقع العمل"
         ];
+
+        function initVocationalHeader() {
+            const params = new URLSearchParams(window.location.search);
+            const roleParam = params.get("role");
+            const storedRole = localStorage.getItem("ofk_role");
+            const storedInst = localStorage.getItem("ofk_institute");
+
+            const effectiveRole = roleParam || (storedInst === "vocational" || storedRole === "ceo" ? storedRole : "visitor");
+            const roleLabels = {
+                student: "طالب / متدرب — المعهد الثالث",
+                instructor: "مدرس / مدرب — المعهد الثالث",
+                admin: "مدير المعهد الثالث فقط",
+                ceo: "الرئيس التنفيذي — صلاحية شاملة",
+                visitor: "زائر / متدرب — المعهد الثالث"
+            };
+
+            document.getElementById("vocBranchRoleSubtitle").textContent =
+                `معهد OFK للتدريب المهني • الدور: ${roleLabels[effectiveRole] || roleLabels.visitor}`;
+
+            if (effectiveRole === "admin" || effectiveRole === "ceo") {
+                document.getElementById("vocationalAdminPanel").classList.remove("hidden");
+                document.getElementById("vocationalScopeText").textContent = effectiveRole === "ceo"
+                    ? "دخول بصلاحية الرئيس التنفيذي (متحكم بكل المعاهد)"
+                    : "دخول بصلاحية مدير المعهد الثالث (مخصص لمعهد OFK للتدريب المهني فقط)";
+                loadVocationalRequests();
+            }
+        }
+
+        window.loadVocationalRequests = async function () {
+            const box = document.getElementById("vocationalRequestsList");
+            try {
+                const q = query(collection(db, "enrollment_requests"), where("branch", "==", "معهد OFK للتدريب المهني"));
+                const snap = await getDocs(q);
+                if (snap.empty) {
+                    box.textContent = "لا توجد طلبات تدريب مهني مسجلة لهذا المعهد حالياً.";
+                    return;
+                }
+                box.innerHTML = snap.docs.map(d => {
+                    const item = d.data();
+                    return `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <span class="font-bold text-white">${escapeHtml(item.studentName || "")}</span>
+                        <span class="text-emerald-300">${escapeHtml(item.trackTitle || "")}</span>
+                    </div>`;
+                }).join("");
+            } catch (e) {
+                console.error(e);
+                box.textContent = "تعذر جلب طلبات التدريب المهني حالياً.";
+            }
+        };
 
         function renderProfessions() {
             const grid = document.getElementById("vocationalGrid");
@@ -154,7 +223,10 @@
             return String(s).replace(/"/g, "&quot;");
         }
 
-        document.addEventListener("DOMContentLoaded", renderProfessions);
+        document.addEventListener("DOMContentLoaded", () => {
+            initVocationalHeader();
+            renderProfessions();
+        });
     </script>
 </body>
 </html>
