@@ -16,11 +16,15 @@
     <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-layer-group text-sm"></i>
-                </div>
+                <img
+                    src="512×512.png"
+                    alt="شعار OFK Academy"
+                    onerror="this.style.display='none'"
+                    class="w-9 h-9 rounded-xl object-cover border border-amber-400/40 shrink-0"
+                >
                 <div class="truncate">
                     <h1 class="text-sm sm:text-base font-extrabold text-white truncate">مركز OFK للتعليم التطبيقي</h1>
+                    <p id="branchRoleSubtitle" class="text-[11px] font-bold text-indigo-300 truncate">الفرع الثاني • الدور: زائر / متقدم</p>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -35,10 +39,9 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-grow space-y-6">
-        <!-- الكلمات التعريفية تحت الفرع عند الدخول إليه -->
-        <section class="bg-gradient-to-br from-amber-950/50 via-slate-900 to-slate-900 border border-amber-500/30 rounded-3xl p-5 sm:p-7 space-y-3 shadow-xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300">
-                <span>لحاملي شهادة التعليم الأساسي (شهادة التاسع) — OFK Academy</span>
+        <section class="bg-gradient-to-br from-indigo-950/50 via-slate-900 to-slate-900 border border-indigo-500/30 rounded-3xl p-5 sm:p-7 space-y-3 shadow-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300">
+                <span>المعهد الثاني — لحاملي شهادة التعليم الأساسي (شهادة التاسع)</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-white">مركز OFK للتعليم التطبيقي</h2>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -46,7 +49,22 @@
             </p>
         </section>
 
-        <!-- التخصصات العشر التطبيقية -->
+        <!-- لوحة إدارة المعهد الثاني (تظهر لمدير المعهد الثاني أو الرئيس التنفيذي) -->
+        <section id="appliedAdminPanel" class="hidden bg-indigo-950/30 border border-indigo-400/40 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white">إدارة مركز OFK للتعليم التطبيقي (الفرع الثاني)</h3>
+                    <p id="appliedScopeText" class="text-xs text-indigo-200 mt-0.5">صلاحية إدارة مخصصة لمدير المعهد الثاني / الرئيس التنفيذي</p>
+                </div>
+                <button type="button" onclick="loadEnrollmentRequests('applied')" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+                    تحديث طلبات الالتحاق
+                </button>
+            </div>
+            <div id="appliedRequestsList" class="space-y-2.5 text-xs text-slate-300">
+                جاري تحميل طلبات الالتحاق...
+            </div>
+        </section>
+
         <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -64,13 +82,12 @@
             <div id="appliedGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- تسجيل اهتمام / التحاق مبدئي في السحابة -->
         <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-4 shadow-xl">
             <h3 class="text-base sm:text-lg font-extrabold text-white">تسجيل بيانات المتقدم للتعليم التطبيقي</h3>
             <form onsubmit="submitAppliedEnrollment(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input type="text" id="appStudentName" required placeholder="الاسم الكامل للطالب" class="px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
                 <select id="appSelectedTrack" class="px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none"></select>
-                <button type="submit" class="py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm transition">
+                <button type="submit" class="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm transition">
                     إرسال طلب الالتحاق
                 </button>
             </form>
@@ -80,7 +97,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBzp8h6SDNFF_6jtcyi0CKmAnb3q0Z-U_A",
@@ -108,6 +125,55 @@
             { title: "السياحة والضيافة وإدارة الفعاليات", group: "خدمي وتطبيقي", desc: "استقبال الضيوف وتنظيم البرامج ومعايير الخدمة المهنية." }
         ];
 
+        function initRoleAndBranchHeader() {
+            const params = new URLSearchParams(window.location.search);
+            const roleParam = params.get("role");
+            const storedRole = localStorage.getItem("ofk_role");
+            const storedInst = localStorage.getItem("ofk_institute");
+
+            const effectiveRole = roleParam || (storedInst === "applied" || storedRole === "ceo" ? storedRole : "visitor");
+            const roleLabels = {
+                student: "طالب — المعهد الثاني",
+                instructor: "مدرس — المعهد الثاني",
+                admin: "مدير المعهد الثاني فقط",
+                ceo: "الرئيس التنفيذي — صلاحية شاملة",
+                visitor: "زائر / متقدم — المعهد الثاني"
+            };
+
+            document.getElementById("branchRoleSubtitle").textContent =
+                `مركز OFK للتعليم التطبيقي • الدور: ${roleLabels[effectiveRole] || roleLabels.visitor}`;
+
+            if (effectiveRole === "admin" || effectiveRole === "ceo") {
+                document.getElementById("appliedAdminPanel").classList.remove("hidden");
+                document.getElementById("appliedScopeText").textContent = effectiveRole === "ceo"
+                    ? "دخول بصلاحية الرئيس التنفيذي (متحكم بكل المعاهد)"
+                    : "دخول بصلاحية مدير المعهد الثاني (مخصص لمركز OFK للتعليم التطبيقي فقط)";
+                loadEnrollmentRequests("applied");
+            }
+        }
+
+        window.loadEnrollmentRequests = async function (branchKey) {
+            const box = document.getElementById("appliedRequestsList");
+            try {
+                const q = query(collection(db, "enrollment_requests"), where("branch", "==", "مركز OFK للتعليم التطبيقي"));
+                const snap = await getDocs(q);
+                if (snap.empty) {
+                    box.textContent = "لا توجد طلبات التحاق مسجلة لهذا المعهد حالياً.";
+                    return;
+                }
+                box.innerHTML = snap.docs.map(d => {
+                    const item = d.data();
+                    return `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <span class="font-bold text-white">${escapeHtml(item.studentName || "")}</span>
+                        <span class="text-indigo-300">${escapeHtml(item.trackTitle || "")}</span>
+                    </div>`;
+                }).join("");
+            } catch (e) {
+                console.error(e);
+                box.textContent = "تعذر جلب طلبات الالتحاق حالياً.";
+            }
+        };
+
         function populateSelect() {
             const sel = document.getElementById("appSelectedTrack");
             sel.innerHTML = APPLIED_TRACKS.map(t => `<option value="${escapeAttr(t.title)}">${escapeHtml(t.title)}</option>`).join("");
@@ -121,7 +187,7 @@
             grid.innerHTML = list.map((t, i) => `
                 <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">${escapeHtml(t.group)}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300">${escapeHtml(t.group)}</span>
                         <span class="text-[11px] text-slate-500 font-bold">#${i + 1}</span>
                     </div>
                     <h4 class="text-sm sm:text-base font-extrabold text-white">${escapeHtml(t.title)}</h4>
@@ -162,6 +228,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            initRoleAndBranchHeader();
             populateSelect();
             renderAppliedSpecialties();
         });
