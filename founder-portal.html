@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة تعديل المؤسس الشاملة | OFK Academy</title>
+    <title>بوابة الرئيس التنفيذي ولوحة المؤسس | OFK Academy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -13,19 +13,23 @@
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col">
 
+    <!-- الشريط العلوي -->
     <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-black">
-                    <i class="fa-solid fa-crown text-sm"></i>
-                </div>
+                <img
+                    src="512×512.png"
+                    alt="شعار OFK Academy"
+                    onerror="this.style.display='none'"
+                    class="w-9 h-9 rounded-xl object-cover border border-amber-400/40 shrink-0"
+                >
                 <div class="truncate">
-                    <h1 class="text-sm sm:text-base font-extrabold text-white truncate">لوحة تعديل المؤسس الشاملة — OFK Academy</h1>
+                    <h1 class="text-sm sm:text-base font-extrabold text-white truncate">بوابة الرئيس التنفيذي — OFK Academy</h1>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <a href="verify.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 transition">
-                    صفحة التحقق
+                    توثيق الشهادات
                 </a>
                 <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
                     الرئيسية
@@ -36,13 +40,13 @@
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-grow space-y-6">
 
-        <!-- بوابة رمز المؤسس الخاص -->
-        <section id="founderGateBox" class="bg-slate-900 border border-amber-500/30 rounded-3xl p-6 max-w-xl mx-auto space-y-4 shadow-2xl">
+        <!-- بوابة رمز الرئيس التنفيذي / المؤسس -->
+        <section id="founderGateBox" class="bg-slate-900 border border-amber-400/35 rounded-3xl p-6 max-w-xl mx-auto space-y-4 shadow-2xl">
             <div class="space-y-1">
-                <span class="text-xs font-extrabold text-amber-300">صلاحية تعديل شاملة للمؤسس</span>
-                <h2 class="text-lg font-black text-white">تأكيد رمز المؤسس الخاص</h2>
+                <span class="text-xs font-extrabold text-amber-300">المدير الأعلى — صلاحية تحكم وتعديل شاملة</span>
+                <h2 class="text-lg font-black text-white">تأكيد رمز الرئيس التنفيذي</h2>
                 <p class="text-xs text-slate-400 leading-relaxed">
-                    مخصص لتعديل بيانات الأفراد الثلاثة (الطالب، المدرس، والمدير) أو سجلات المتابعة وإصدار الشهادات الموثقة في Firestore.
+                    مخصص للرئيس التنفيذي لاستعراض البوابات والمعاهد الثلاثة، والدخول والتعديل في أي معهد وبياناته، وتعديل سجلات الأفراد والشهادات الموثقة في Firestore.
                 </p>
             </div>
             <form onsubmit="unlockFounderPanel(event)" class="space-y-3">
@@ -50,37 +54,94 @@
                     type="password"
                     id="founderSecretInput"
                     required
-                    placeholder="أدخل رمز المؤسس الخاص"
-                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-500 outline-none text-sm text-white"
+                    placeholder="أدخل رمز الرئيس التنفيذي (مثال: OFK-CEO)"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 outline-none text-sm text-white"
                 >
                 <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition">
-                    فتح لوحة المؤسس
+                    فتح بوابة الرئيس التنفيذي
                 </button>
             </form>
-            <p class="text-[11px] text-slate-500">
-                ملاحظة: يمكنك تخصيص الرمز السري الفعلي للمؤسس في المتغير FOUNDER_ACCESS_CODE داخل الكود.
-            </p>
         </section>
 
-        <!-- محتوى لوحة المؤسس بعد الفتح -->
+        <!-- محتوى بوابة الرئيس التنفيذي بعد الفتح -->
         <div id="founderWorkspace" class="hidden space-y-6">
 
-            <!-- 1. تعديل بيانات ومشاهدات وصلاحيات الأفراد الثلاثة -->
-            <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-4 shadow-xl">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-white">تعديل بيانات ومتابعة الأفراد الثلاثة (الطالب / المدرس / المدير)</h2>
-                    <p class="text-xs text-slate-400 mt-1">حفظ وتحديث بيانات أي فرد من الثلاثة، عدد المشاهدات أو التقدم، وحالة الاعتماد</p>
+            <!-- 0. البوابات والمعاهد الثلاثة للرئيس التنفيذي -->
+            <section class="bg-slate-900 border border-amber-400/30 rounded-3xl p-5 sm:p-7 space-y-4 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white">بوابات المعاهد الثلاثة — صلاحية تحكم كاملة للرئيس التنفيذي</h2>
+                        <p class="text-xs text-slate-400 mt-1">يمكنك الدخول إلى أي معهد أو بوابة وتعديل بياناته؛ بينما يختص مدير كل معهد بمعهده فقط</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-400 text-slate-950">الرئيس التنفيذي</span>
                 </div>
 
-                <form onsubmit="saveRoleMemberRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- المعهد الأول الأساسي -->
+                    <div class="bg-gradient-to-br from-amber-500/15 to-slate-950 border-2 border-amber-400/50 rounded-2xl p-4 space-y-3">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-black text-amber-300">المعهد الأول الأساسي (المميز)</span>
+                            <h3 class="text-sm font-black text-white">معهد OFK الأكاديمي المتخصص</h3>
+                            <p class="text-[11px] text-slate-300">طالب / مدرس / مدير المعهد الأول</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="student-portal.html" onclick="enterAsCeo('student','academic')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white">بوابة الطالب</a>
+                            <a href="instructor-portal.html" onclick="enterAsCeo('instructor','academic')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white">بوابة المدرس</a>
+                            <a href="admin-portal.html" onclick="enterAsCeo('admin','academic')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300">إدارة المعهد 1</a>
+                        </div>
+                    </div>
+
+                    <!-- المعهد الثاني -->
+                    <div class="bg-slate-950/90 border border-indigo-500/30 rounded-2xl p-4 space-y-3">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-extrabold text-indigo-300">المعهد الثاني</span>
+                            <h3 class="text-sm font-extrabold text-white">مركز OFK للتعليم التطبيقي</h3>
+                            <p class="text-[11px] text-slate-400">طالب / مدرس / مدير المعهد الثاني (10 تخصصات)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="applied-portal.html?role=student" onclick="enterAsCeo('student','applied')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white">طالب</a>
+                            <a href="applied-portal.html?role=instructor" onclick="enterAsCeo('instructor','applied')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white">مدرس</a>
+                            <a href="applied-portal.html?role=admin" onclick="enterAsCeo('admin','applied')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300">إدارة المعهد 2</a>
+                        </div>
+                    </div>
+
+                    <!-- المعهد الثالث -->
+                    <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-extrabold text-emerald-300">المعهد الثالث</span>
+                            <h3 class="text-sm font-extrabold text-white">معهد OFK للتدريب المهني</h3>
+                            <p class="text-[11px] text-slate-400">طالب / مدرس / مدير المعهد الثالث (20 مهنة)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="vocational-portal.html?role=student" onclick="enterAsCeo('student','vocational')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white">طالب</a>
+                            <a href="vocational-portal.html?role=instructor" onclick="enterAsCeo('instructor','vocational')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-white">مدرس</a>
+                            <a href="vocational-portal.html?role=admin" onclick="enterAsCeo('admin','vocational')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300">إدارة المعهد 3</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. تعديل بيانات ومشاهدات وصلاحيات الأفراد حسب المعهد والدور -->
+            <section class="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-4 shadow-xl">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">تعديل بيانات ومتابعة الأفراد (الطالب / المدرس / المدير) لكل معهد</h2>
+                    <p class="text-xs text-slate-400 mt-1">اختر المعهد والفرد، وحدّث الاسم أو المشاهدات أو الملاحظات في السحابة</p>
+                </div>
+
+                <form onsubmit="saveRoleMemberRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                    <select id="memberInstituteSelect" class="px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
+                        <option value="academic">المعهد 1: الأكاديمي</option>
+                        <option value="applied">المعهد 2: التطبيقي</option>
+                        <option value="vocational">المعهد 3: المهني</option>
+                    </select>
                     <select id="memberRoleSelect" class="px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
-                        <option value="student">الطالب (Omr123)</option>
-                        <option value="instructor">المدرس (Omr1234)</option>
-                        <option value="admin">المدير (Omr12345)</option>
+                        <option value="student">الطالب</option>
+                        <option value="instructor">المدرس</option>
+                        <option value="admin">مدير المعهد</option>
                     </select>
                     <input type="text" id="memberDisplayName" required placeholder="الاسم أو المعرف" class="px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
-                    <input type="number" id="memberViewsCount" min="0" value="0" placeholder="عدد المشاهدات / الأنشطة" class="px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
-                    <input type="text" id="memberNotesInput" placeholder="ملاحظة أو حالة المتابعة" class="px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
+                    <input type="number" id="memberViewsCount" min="0" value="0" placeholder="عدد المشاهدات" class="px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
+                    <input type="text" id="memberNotesInput" placeholder="ملاحظة أو متابعة" class="px-3.5 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white outline-none">
                     <button type="submit" class="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm transition">
                         حفظ البيانات
                     </button>
@@ -133,16 +194,27 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // خصّص هذا الرمز إلى رمزك الخاص السري قبل التشغيل الفعلي
-        const FOUNDER_ACCESS_CODE = "OFK-FOUNDER-99";
+        // رمز الرئيس التنفيذي / المؤسس
+        const FOUNDER_ACCESS_CODE = "OFK-CEO";
+        const LEGACY_FOUNDER_CODE = "OFK-FOUNDER-99";
+
+        window.enterAsCeo = function (role, institute) {
+            localStorage.setItem("ofk_role", role);
+            localStorage.setItem("ofk_institute", institute);
+            localStorage.setItem("ofk_ceo_override", "true");
+            localStorage.setItem("ofk_auth", "true");
+        };
 
         window.unlockFounderPanel = async function (e) {
             e.preventDefault();
             const val = document.getElementById("founderSecretInput").value.trim();
-            if (val !== FOUNDER_ACCESS_CODE) {
-                alert("رمز المؤسس غير صحيح.");
+            if (val !== FOUNDER_ACCESS_CODE && val !== LEGACY_FOUNDER_CODE) {
+                alert("رمز الرئيس التنفيذي غير صحيح.");
                 return;
             }
+            localStorage.setItem("ofk_role", "ceo");
+            localStorage.setItem("ofk_institute", "all");
+            localStorage.setItem("ofk_auth", "true");
             document.getElementById("founderGateBox").classList.add("hidden");
             document.getElementById("founderWorkspace").classList.remove("hidden");
             await loadRoleProfiles();
@@ -157,13 +229,16 @@
 
         window.saveRoleMemberRecord = async function (e) {
             e.preventDefault();
+            const instituteKey = document.getElementById("memberInstituteSelect").value;
             const roleKey = document.getElementById("memberRoleSelect").value;
             const displayName = document.getElementById("memberDisplayName").value.trim();
             const viewsCount = Number(document.getElementById("memberViewsCount").value || 0);
             const notes = document.getElementById("memberNotesInput").value.trim();
+            const docId = `${instituteKey}_${roleKey}`;
 
             try {
-                await setDoc(doc(db, "portal_members", roleKey), {
+                await setDoc(doc(db, "portal_members", docId), {
+                    instituteKey,
                     roleKey,
                     displayName,
                     viewsCount,
@@ -171,7 +246,7 @@
                     updatedAt: new Date()
                 }, { merge: true });
 
-                showFounderMsg(`✓ تم تحديث بيانات (${roleKey}) بنجاح في السحابة.`);
+                showFounderMsg(`✓ تم تحديث بيانات (${instituteKey} - ${roleKey}) بنجاح في السحابة.`);
                 await loadRoleProfiles();
             } catch (err) {
                 console.error(err);
@@ -181,23 +256,23 @@
 
         async function loadRoleProfiles() {
             const container = document.getElementById("roleProfilesList");
-            const roles = [
-                { key: "student", label: "الطالب" },
-                { key: "instructor", label: "المدرس" },
-                { key: "admin", label: "المدير" }
+            const institutes = [
+                { key: "academic", label: "المعهد 1: الأكاديمي" },
+                { key: "applied", label: "المعهد 2: التطبيقي" },
+                { key: "vocational", label: "المعهد 3: المهني" }
             ];
 
-            const cards = await Promise.all(roles.map(async (r) => {
+            const cards = await Promise.all(institutes.map(async (inst) => {
                 let data = { displayName: "غير محدد", viewsCount: 0, notes: "لا توجد ملاحظات" };
                 try {
-                    const snap = await getDoc(doc(db, "portal_members", r.key));
+                    const snap = await getDoc(doc(db, "portal_members", `${inst.key}_admin`));
                     if (snap.exists()) data = { ...data, ...snap.data() };
                 } catch (_) {}
 
                 return `
                     <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-1.5">
-                        <div class="text-xs font-extrabold text-amber-300">${r.label} (${r.key})</div>
-                        <div class="text-sm font-black text-white">${escapeHtml(data.displayName)}</div>
+                        <div class="text-xs font-extrabold text-amber-300">${inst.label}</div>
+                        <div class="text-sm font-black text-white">مدير المعهد: ${escapeHtml(data.displayName)}</div>
                         <div class="text-xs text-slate-300">المشاهدات / الأنشطة: <strong>${Number(data.viewsCount || 0)}</strong></div>
                         <div class="text-xs text-slate-400">ملاحظة: ${escapeHtml(data.notes || "-")}</div>
                     </div>
