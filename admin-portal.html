@@ -17,17 +17,21 @@
     <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-shield-halved text-sm"></i>
-                </div>
+                <img
+                    src="512×512.png"
+                    alt="شعار OFK Academy"
+                    onerror="this.style.display='none'"
+                    class="w-9 h-9 rounded-xl object-cover border border-amber-400/40 shrink-0"
+                >
                 <div class="truncate">
                     <h1 class="text-sm sm:text-base font-extrabold text-white truncate">لوحة المدير — OFK Academy</h1>
+                    <p id="adminRoleSubtitle" class="text-[11px] font-bold text-amber-300 truncate">المعهد الأول الأساسي • مدير المعهد الأول</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
                 <a href="founder-portal.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 transition">
-                    لوحة المؤسس
+                    بوابة الرئيس التنفيذي
                 </a>
                 <a href="index.html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
                     الرئيسية
@@ -41,11 +45,13 @@
 
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex-grow space-y-6">
 
-        <!-- تعريف المسار الأكاديمي المتخصص -->
+        <!-- تعريف المسار الأكاديمي المتخصص وصلاحية الإدارة -->
         <section class="bg-slate-900/80 border border-amber-500/25 rounded-3xl p-4 sm:p-5 space-y-1">
-            <div class="text-xs font-extrabold text-amber-300">معهد OFK الأكاديمي المتخصص — لوحة الإدارة</div>
+            <div id="adminScopeBanner" class="text-xs font-extrabold text-amber-300">
+                معهد OFK الأكاديمي المتخصص (الفرع الأول) — صلاحية مدير المعهد الأول
+            </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-                إدارة المواد والكتب المنشورة، التحكّم بقفل وفتح الدروس للطلاب، ونشر الإعلانات المستقلة ضمن منظومة OFK Academy.
+                إدارة المواد والكتب المنشورة، التحكّم بقفل وفتح الدروس للطلاب، ونشر الإعلانات المستقلة ضمن معهد OFK الأكاديمي المتخصص.
             </p>
         </section>
 
@@ -82,7 +88,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- إعلان الطلاب -->
                 <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
                     <label for="studentNoticeInput" class="block text-xs sm:text-sm font-bold text-indigo-300">
                         إعلان بوابة الطلاب
@@ -102,7 +107,6 @@
                     </button>
                 </div>
 
-                <!-- إعلان المدرسين -->
                 <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
                     <label for="instructorNoticeInput" class="block text-xs sm:text-sm font-bold text-emerald-300">
                         إعلان بوابة المدرسين
@@ -180,10 +184,24 @@
         let lessonsLockedState = false;
 
         window.addEventListener("DOMContentLoaded", async () => {
-            if (localStorage.getItem("ofk_role") !== "admin") {
+            const role = localStorage.getItem("ofk_role");
+            const isCeo = localStorage.getItem("ofk_ceo_override") === "true" || role === "ceo";
+
+            if (role !== "admin" && !isCeo) {
                 window.location.href = "index.html";
                 return;
             }
+
+            const subEl = document.getElementById("adminRoleSubtitle");
+            const bannerEl = document.getElementById("adminScopeBanner");
+            if (isCeo) {
+                subEl.textContent = "المعهد الأول الأساسي • الرئيس التنفيذي (صلاحية شاملة)";
+                bannerEl.textContent = "معهد OFK الأكاديمي المتخصص (الفرع الأول) — دخول بصلاحية الرئيس التنفيذي (متحكم بكل المعاهد)";
+            } else {
+                subEl.textContent = "المعهد الأول الأساسي • مدير المعهد الأول فقط";
+                bannerEl.textContent = "معهد OFK الأكاديمي المتخصص (الفرع الأول) — صلاحية مدير المعهد الأول فقط";
+            }
+
             await loadAdminDashboard();
         });
 
@@ -344,6 +362,8 @@
     <script>
         function logout() {
             localStorage.removeItem("ofk_role");
+            localStorage.removeItem("ofk_institute");
+            localStorage.removeItem("ofk_ceo_override");
             localStorage.removeItem("ofk_auth");
             window.location.href = "index.html";
         }
